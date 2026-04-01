@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>할일 앱</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app-wrapper">
+    <div class="app">
+
+      <!-- ── HEADER ── -->
+      <header class="app-header">
+        <h1 class="app-title">All Tasks</h1>
+      </header>
+
+      <!-- ── TODAY ── -->
+      <section class="section" id="section-today">
+        <div class="section-header">
+          <h2 class="section-title">Today</h2>
+          <button class="btn-add" data-section="today" aria-label="Today 항목 추가">+</button>
+        </div>
+        <ul class="task-list" id="list-today"></ul>
+      </section>
+
+      <!-- ── TOMORROW ── -->
+      <section class="section" id="section-tomorrow">
+        <div class="section-header">
+          <h2 class="section-title">Tomorrow</h2>
+          <button class="btn-add" data-section="tomorrow" aria-label="Tomorrow 항목 추가">+</button>
+        </div>
+        <ul class="task-list" id="list-tomorrow"></ul>
+      </section>
+
+      <!-- ── MEMO ── -->
+      <section class="section" id="section-memo">
+        <div class="section-header">
+          <h2 class="section-title">Memo</h2>
+          <button class="btn-add" data-section="memo" aria-label="Memo 항목 추가">+</button>
+        </div>
+        <ul class="task-list" id="list-memo"></ul>
+      </section>
+
+    </div>
+
+  </div>
+
+  <!-- ── ADD / EDIT MODAL ── -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">새 항목 추가</h3>
+        <button class="modal-close" id="modalClose" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="text" class="modal-input" id="modalInput" placeholder="할 일을 입력하세요..." maxlength="100" />
+        <div class="modal-color-row">
+          <label class="modal-label">색상 태그</label>
+          <div class="color-options" id="colorOptions">
+            <button class="color-dot" data-color="" style="background:#e0e0e0;" aria-label="없음"></button>
+            <button class="color-dot" data-color="#f45c5c" style="background:#f45c5c;" aria-label="빨강"></button>
+            <button class="color-dot" data-color="#4a8cf7" style="background:#4a8cf7;" aria-label="파랑"></button>
+            <button class="color-dot" data-color="#f4b942" style="background:#f4b942;" aria-label="노랑"></button>
+            <button class="color-dot" data-color="#4caf82" style="background:#4caf82;" aria-label="초록"></button>
+            <button class="color-dot" data-color="#a87cf4" style="background:#a87cf4;" aria-label="보라"></button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" id="btnCancel">취소</button>
+        <button class="btn-save" id="btnSave">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
